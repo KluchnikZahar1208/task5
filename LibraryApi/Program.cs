@@ -27,6 +27,8 @@ builder.Services.AddScoped<IAuthorsService, AuthorService>();
 
 var app = builder.Build();
 
+app.UseExceptionHandling();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
