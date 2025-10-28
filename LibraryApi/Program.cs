@@ -1,4 +1,8 @@
 using LibraryApi.Data;
+using LibraryApi.Interfaces;
+using LibraryApi.Middleware;
+using LibraryApi.Repositories;
+using LibraryApi.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +21,9 @@ builder.Services.AddDbContext<LibraryContext>(options =>
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddScoped<IAuthorsRepository, AuthorsRepository>();
+builder.Services.AddScoped<IAuthorsService, AuthorService>();
 
 var app = builder.Build();
 
